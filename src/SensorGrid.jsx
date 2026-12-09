@@ -1,4 +1,5 @@
 import SensorTile from "./SensorTile";
+import React from "react";
 
 function SensorGrid({ sensors, pinned, onTogglePin }) {
   console.log('----SensorGrid----');
@@ -33,4 +34,4 @@ const styles = {
 };
 
 
-export default SensorGrid
+export default React.memo(SensorGrid)

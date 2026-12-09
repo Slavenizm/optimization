@@ -21,20 +21,20 @@ export default function App() {
   }, [tickMs]);
 
 
-  const visibleSensors = sensors
+  const visibleSensors = useMemo(()=>sensors
     .filter((s) => (room === "all" ? true : s.room === room))
     .filter((s) => (type === "all" ? true : s.type === type))
-    .sort((a, b) => (pinned.has(b.id) ? 1 : 0) - (pinned.has(a.id) ? 1 : 0)) 
+    .sort((a, b) => (pinned.has(b.id) ? 1 : 0) - (pinned.has(a.id) ? 1 : 0)),[sensors, room,type,pinned] )
 
   const rooms = Array.from(new Set(sensors.map((s) => s.room)));
 
-  const onTogglePin = (id) => {
+  const onTogglePin = useCallback((id) => {
     setPinned((prev) => {
       const next = new Set(prev);
       next.has(id) ? next.delete(id) : next.add(id);
       return next;
-    });
-  }
+    })},[])
+  
 
   return (
     <div style={styles.page}>
